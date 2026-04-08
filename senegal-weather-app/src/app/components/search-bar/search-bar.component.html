@@ -1,0 +1,12 @@
+<div class="search-box">
+  <input
+    type="text"
+    [(ngModel)]="city"
+    (keyup.enter)="onSearch()"
+    placeholder="Rechercher une ville..."
+    class="input"
+  />
+  <button (click)="onSearch()" [disabled]="!city.trim()" class="btn">
+    🔍
+  </button>
+</div>

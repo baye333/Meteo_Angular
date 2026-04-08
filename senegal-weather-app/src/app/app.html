@@ -1,0 +1,46 @@
+<div class="container">
+  <!-- Background -->
+  <div class="bg"></div>
+
+  <!-- Header -->
+  <header>
+    <h1>🌤️ Météo Sénégal</h1>
+    <p>Météo en temps réel pour toutes les villes</p>
+  </header>
+
+  <!-- Search -->
+  <app-search-bar (search)="onSearch($event)" />
+
+  <!-- Loading -->
+  @if (loading()) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Chargement...</p>
+    </div>
+  }
+
+  <!-- Error -->
+  @if (error()) {
+    <div class="error">
+      ⚠️ {{ error() }}
+    </div>
+  }
+
+  <!-- Weather Card -->
+  @if (weather()) {
+    <app-weather-card [weather]="weather()" />
+  }
+
+  <!-- Empty State -->
+  @if (!weather() && !loading() && !error()) {
+    <div class="empty">
+      <p>🔍 Entrez une ville pour voir la météo</p>
+      <p class="hint">Ex: Dakar, Thiès, Saint-Louis</p>
+    </div>
+  }
+
+  <!-- Footer -->
+  <footer>
+    Données par <a href="https://openweathermap.org/" target="_blank">OpenWeatherMap</a>
+  </footer>
+</div>
