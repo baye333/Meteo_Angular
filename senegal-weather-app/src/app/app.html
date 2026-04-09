@@ -1,46 +1,43 @@
-<div class="container">
-  <!-- Background -->
-  <div class="bg"></div>
+<div class="main-wrapper">
+  <div class="glass-background"></div>
 
-  <!-- Header -->
-  <header>
-    <h1>🌤️ Météo Sénégal</h1>
-    <p>Météo en temps réel pour toutes les villes</p>
-  </header>
-
-  <!-- Search -->
-  <app-search-bar (search)="onSearch($event)" />
-
-  <!-- Loading -->
-  @if (loading()) {
-    <div class="loading">
-      <div class="spinner"></div>
-      <p>Chargement...</p>
+  <nav class="top-nav">
+    <div class="brand">
+       <span class="logo-icon">🌤️</span>
+       <div class="brand-text">
+         <h1>Météo Sénégal</h1>
+         <p>Données précises en temps réel</p>
+       </div>
     </div>
-  }
+    <app-search-bar (search)="onSearch($event)" class="compact-search" />
+  </nav>
 
-  <!-- Error -->
-  @if (error()) {
-    <div class="error">
-      ⚠️ {{ error() }}
-    </div>
-  }
+  <main class="content-area">
+    @if (loading()) {
+      <div class="loader-container">
+        <div class="spinner-pulse"></div>
+      </div>
+    }
 
-  <!-- Weather Card -->
-  @if (weather()) {
-    <app-weather-card [weather]="weather()" />
-  }
+    @if (weather()) {
+      <div class="fade-in">
+        <app-weather-card [weather]="weather()" />
+      </div>
+    }
 
-  <!-- Empty State -->
-  @if (!weather() && !loading() && !error()) {
-    <div class="empty">
-      <p>🔍 Entrez une ville pour voir la météo</p>
-      <p class="hint">Ex: Dakar, Thiès, Saint-Louis</p>
-    </div>
-  }
+    @if (!weather() && !loading()) {
+      <section class="hero-section">
+        <h2>Bienvenue sur Météo Sénégal</h2>
+        <p>Explorez les prévisions pour vos localités préférées.</p>
+        <div class="quick-links">
+           <button (click)="onSearch('Dakar')">Dakar</button>
+           <button (click)="onSearch('Saint-Louis')">Saint-Louis</button>
+        </div>
+      </section>
+    }
+  </main>
 
-  <!-- Footer -->
-  <footer>
-    Données par <a href="https://openweathermap.org/" target="_blank">OpenWeatherMap</a>
+  <footer class="glass-footer">
+    <p>Source : <a href="https://openweathermap.org/">OpenWeatherMap</a></p>
   </footer>
 </div>

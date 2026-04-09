@@ -15,7 +15,7 @@
   bottom: 0;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   z-index: -1;
-  margin-top: 100px;
+  margin-top: 1;
 }
 
 header {
@@ -84,4 +84,66 @@ footer {
 
 footer a {
   color: white;
+}
+
+/* Variables de couleurs modernes */
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --text-primary: #ffffff;
+}
+
+.main-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Dégradé profond */
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+}
+
+.top-nav {
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(10px);
+  background: var(--glass-bg);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.hero-section {
+  text-align: center;
+  margin-top: 10vh;
+  animation: slideUp 0.8s ease-out;
+}
+
+/* Effet de carte pro */
+app-weather-card {
+  display: block;
+  max-width: 900px;
+  margin: 2rem auto;
+  background: var(--glass-bg);
+  border-radius: 24px;
+  border: 1px solid var(--glass-border);
+  /* box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37); */
+  backdrop-filter: blur(8px);
+  padding: 2rem;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.logo-icon {
+  font-size: 5rem;
+  color: var(--text-primary);
+  margin-top: 0.5rem;
+  padding: 0;
+}
+
+.brand-text {
+  font-size: 1.5rem;
+  margin: 0;
 }

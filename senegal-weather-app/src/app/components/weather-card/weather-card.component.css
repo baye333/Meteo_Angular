@@ -128,3 +128,130 @@
     border-bottom: none;
   }
 }
+
+/* Conteneur principal de la carte */
+.weather-card {
+  background: #ffffff;
+  border-radius: 45px;
+  padding: 50px 40px;
+  max-width: 480px;
+  margin: 2rem auto;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.05);
+  font-family: 'Inter', sans-serif;
+  color: #2D3436;
+}
+
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 40px;
+}
+
+.city-name {
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.current-date {
+  color: #A0A0A0;
+  font-size: 1rem;
+  margin-top: 5px;
+}
+
+.status-indicator {
+  width: 50px;
+  height: 50px;
+  background: #4B4B4B;
+  border-radius: 50%;
+}
+
+.temp-section {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.main-temp {
+  font-size: 8rem;
+  font-weight: 400;
+  margin: 0;
+  line-height: 0.9;
+  letter-spacing: -4px;
+}
+
+.weather-desc {
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: #636E72;
+  margin: 15px 0 5px;
+}
+
+.feels-like {
+  font-size: 1rem;
+  color: #B2BEC3;
+}
+
+/* Grille des détails */
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #F8F9FB;
+  border-radius: 30px;
+  padding: 30px 10px;
+  margin-bottom: 35px;
+  align-items: center;
+}
+
+.detail-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Style spécifique pour l'Emoji */
+.emoji-icon {
+  font-size: 2rem; /* Taille de l'emoji */
+  line-height: 1;
+  margin-bottom: 5px;
+  display: block;
+}
+
+.label {
+  font-size: 0.75rem;
+  color: #B2BEC3;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.value {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+/* Bannière du bas */
+.minmax-container {
+  background: linear-gradient(135deg, #6C5CE7 0%, #8E44AD 100%);
+  border-radius: 25px;
+  padding: 20px;
+}
+
+.minmax-content {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  color: white;
+  font-weight: 600;
+}
+
+.divider {
+  width: 1px;
+  height: 25px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.temp-item {
+  flex: 1;
+  text-align: center;
+}
