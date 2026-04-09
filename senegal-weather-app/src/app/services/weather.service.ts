@@ -1,11 +1,11 @@
 import { Injectable } from '@angular/core';  // permet d'injecter le service dans les composants
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Observable, throwError } from 'rxjs';
-import { catchError } from 'rxjs/operators';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';  // permet d'utiliser le service http pour faire des requêtes à l'API
+import { Observable, throwError } from 'rxjs';  // permet d'utiliser les observables pour gérer les données asynchrones
+import { catchError } from 'rxjs/operators'; // permet d'utiliser les operators pour gérer les erreurs
 import { WeatherData } from '../models/weather.model';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root'  // permet d'injecter le service dans tous les composants de l'application
 })
 export class WeatherService {
   private apiKey = 'f3e46ad6d9ca428e2b565ab3713f2300';
